@@ -54,6 +54,7 @@ public class PlayerStats : MonoBehaviour
     public int CurrentLifes => currentLifes;
 
     public bool IsRespawning { get => isRespawning; set => isRespawning = value; }
+    public int Score { get => score; set => score = value; }
 
     //--------------------------------------------------------------------------------------
 
