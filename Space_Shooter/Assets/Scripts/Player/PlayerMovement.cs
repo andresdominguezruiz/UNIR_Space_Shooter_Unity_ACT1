@@ -10,9 +10,15 @@ public class PlayerMovement : MonoBehaviour
 
     Vector2 moveInput;
 
+    public void ResetPosition()
+    {
+        transform.position = Vector3.zero;
+        moveInput = Vector2.zero;
+    }
+
     private void Awake(){
         moveInput = Vector2.zero;
-        transform.position = Vector3.zero;
+        ResetPosition();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

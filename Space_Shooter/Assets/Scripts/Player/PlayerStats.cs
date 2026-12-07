@@ -31,12 +31,13 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] float blinkInterval = 0.1f;
 
     // Respawn
-    [SerializeField] float respawnTime = 3f;
+    [SerializeField] float respawnTime = 2f;
 
     private PlayerMovement playerMovement;
     private SpriteRenderer spriteRenderer;
 
     private bool isInvulnerable = false;
+    private bool isRespawning = false;
 
     private void Awake()
     {
@@ -73,12 +74,14 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
+    //----------------------------------------------------------
+
     public void DamagePlayer()
     {
-        // Check invulnerability
-        if (isInvulnerable)
+        // Check invulnerability or respawn
+        if (isInvulnerable || isRespawning)
         {
-            Debug.Log("¡Daño ignorado! El jugador es invulnerable. HP: " + currentHP);
+            Debug.Log("¡Daño ignorado! El jugador no puede recibir daño.");
             return;
         }
 
@@ -91,12 +94,72 @@ public class PlayerStats : MonoBehaviour
         if (currentHP <= 0)
         {
             Debug.Log("¡El jugador se ha quedado sin HP!");
+            ReduceLife();
             return;
         }
 
         // Activate invulnerability and blinking
         StartCoroutine(InvulnerabilityCoroutine());
     }
+
+    //----------------------------------------------------------
+
+    public void ReduceLife()
+    {
+        currentLifes--;
+
+        if (currentLifes <= 0)
+        {
+            Debug.Log("¡El jugador se ha quedado sin vidas!");
+
+            // Game Over
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            Debug.Log("¡El jugador ha perdido una vida! Vidas restantes: " + currentLifes);
+
+            // Reset HP
+            currentHP = maxHP;
+
+            // Start respawn
+            if (!isRespawning)
+                StartCoroutine(RespawnCoroutine());
+        }
+    }
+
+    //----------------------------------------------------------
+
+    private IEnumerator RespawnCoroutine()
+    {
+        isRespawning = true;
+
+        // Hide player
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = false;
+
+        Debug.Log("El jugador reaparecerá en " + respawnTime + " segundos.");
+
+        // Wait before respawning
+        yield return new WaitForSeconds(respawnTime);
+
+        // Reset player position
+        if (playerMovement != null)
+            playerMovement.ResetPosition();
+
+        // Show player
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = true;
+
+        isRespawning = false;
+
+        // Activate invulnerability
+        StartCoroutine(InvulnerabilityCoroutine());
+
+        Debug.Log("¡El jugador ha reaparecido!");
+    }
+
+    //----------------------------------------------------------
 
     private IEnumerator InvulnerabilityCoroutine()
     {
