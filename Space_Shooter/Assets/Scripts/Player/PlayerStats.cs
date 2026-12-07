@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -22,6 +23,10 @@ public class PlayerStats : MonoBehaviour
 
     // Shooting
     [SerializeField] float shotRate = 0.5f;
+    public float ShotRate{
+        get { return shotRate; }
+        set { shotRate = value; }
+    }
 
     // Bomb rate
     [SerializeField] float bombRate = 5f;
@@ -38,6 +43,19 @@ public class PlayerStats : MonoBehaviour
 
     private bool isInvulnerable = false;
     private bool isRespawning = false;
+
+    //---------------------------------------------------------------------------------------
+    // HUD Event
+    public event Action OnStatsChanged;
+
+    // Public getters
+    public int CurrentHP => currentHP;
+    public int MaxHP => maxHP;
+    public int CurrentLifes => currentLifes;
+
+    public bool IsRespawning { get => isRespawning; set => isRespawning = value; }
+
+    //--------------------------------------------------------------------------------------
 
     private void Awake()
     {
@@ -79,7 +97,7 @@ public class PlayerStats : MonoBehaviour
     public void DamagePlayer()
     {
         // Check invulnerability or respawn
-        if (isInvulnerable || isRespawning)
+        if (isInvulnerable || IsRespawning)
         {
             Debug.Log("¡Daño ignorado! El jugador no puede recibir daño.");
             return;
@@ -87,6 +105,7 @@ public class PlayerStats : MonoBehaviour
 
         // Remove 1 HP
         currentHP--;
+        OnStatsChanged?.Invoke();
 
         Debug.Log("¡El jugador ha recibido daño! HP restantes: " + currentHP);
 
@@ -114,6 +133,7 @@ public class PlayerStats : MonoBehaviour
 
             // Game Over
             gameObject.SetActive(false);
+            OnStatsChanged?.Invoke();
         }
         else
         {
@@ -121,9 +141,10 @@ public class PlayerStats : MonoBehaviour
 
             // Reset HP
             currentHP = maxHP;
+            OnStatsChanged?.Invoke();
 
             // Start respawn
-            if (!isRespawning)
+            if (!IsRespawning)
                 StartCoroutine(RespawnCoroutine());
         }
     }
@@ -132,7 +153,7 @@ public class PlayerStats : MonoBehaviour
 
     private IEnumerator RespawnCoroutine()
     {
-        isRespawning = true;
+        IsRespawning = true;
 
         // Hide player
         if (spriteRenderer != null)
@@ -151,7 +172,7 @@ public class PlayerStats : MonoBehaviour
         if (spriteRenderer != null)
             spriteRenderer.enabled = true;
 
-        isRespawning = false;
+        IsRespawning = false;
 
         // Activate invulnerability
         StartCoroutine(InvulnerabilityCoroutine());

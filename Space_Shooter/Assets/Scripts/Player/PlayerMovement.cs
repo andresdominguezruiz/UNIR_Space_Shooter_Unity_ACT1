@@ -7,8 +7,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] InputActionReference moveAction;
     [SerializeField] InputActionReference shotAction;
     [SerializeField] InputActionReference bombAction;
-
     Vector2 moveInput;
+
+    [SerializeField] GameObject shotPrefab;
+    [SerializeField] Transform shotPoint;
+
+    private bool shotRequested = false;
+    private float nextShotTime = 0f;
+
+    private PlayerStats playerStats;
 
     public void ResetPosition()
     {
@@ -19,11 +26,11 @@ public class PlayerMovement : MonoBehaviour
     private void Awake(){
         moveInput = Vector2.zero;
         ResetPosition();
+        playerStats = GetComponent<PlayerStats>();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("START FUNCIONA");
         
     }
 
@@ -40,6 +47,13 @@ public class PlayerMovement : MonoBehaviour
         transform.position += new Vector3(moveInput.x, moveInput.y, 0) * moveSpeed * Time.fixedDeltaTime;
     }
 
+    void Update(){
+        if (shotRequested){
+            Instantiate(shotPrefab, shotPoint.position, Quaternion.identity);
+            shotRequested = false;
+        }
+    }
+
     void OnEnable()
     {
         moveAction.action.Enable();
@@ -49,13 +63,10 @@ public class PlayerMovement : MonoBehaviour
         moveAction.action.started += OnMove;
         moveAction.action.canceled += OnMove;
         moveAction.action.performed += OnMove;
+
+        shotAction.action.started += OnShot;
     }
 
-    void OnMove(InputAction.CallbackContext context)
-    {
-        moveInput = context.ReadValue<Vector2>();
-        Debug.Log("Move Input: " + moveInput);
-    }
     void OnDisable()
     {
         moveAction.action.Disable();
@@ -65,5 +76,26 @@ public class PlayerMovement : MonoBehaviour
         moveAction.action.started -= OnMove;
         moveAction.action.canceled -= OnMove;
         moveAction.action.performed -= OnMove;
+
+        shotAction.action.started -= OnShot;
     }
+
+    //-------------------------------------------------
+
+    void OnMove(InputAction.CallbackContext context)
+    {
+        moveInput = context.ReadValue<Vector2>();
+    }
+
+    void OnShot(InputAction.CallbackContext context)
+    {
+        Debug.Log("Shot action performed");
+        if (Time.time >= nextShotTime && playerStats.IsRespawning == false){
+            shotRequested = true;
+            Debug.Log("Shot requested");
+            nextShotTime = Time.time + playerStats.ShotRate;
+        }
+    }
+
+    
 }

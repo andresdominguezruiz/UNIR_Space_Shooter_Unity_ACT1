@@ -10,7 +10,7 @@
                     "name": "Shot",
                     "type": "Value",
                     "id": "c8908704-eeff-4b5e-999f-7ff8f29492f0",
-                    "expectedControlType": "",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true,
