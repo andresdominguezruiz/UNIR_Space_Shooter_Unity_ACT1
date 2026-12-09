@@ -7,6 +7,8 @@ public class EnemyManager : MonoBehaviour
     [SerializeField] private Transform topSpawnPoint;
     [SerializeField] private Transform bottomSpawnPoint;
 
+    [SerializeField] private float spawnInterval = 2f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,7 +23,7 @@ public class EnemyManager : MonoBehaviour
             Vector3 spawnPosition = new Vector3(topSpawnPoint.position.x, spawnY, 0f);
             Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
 
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(spawnInterval);
         }
     }
 }

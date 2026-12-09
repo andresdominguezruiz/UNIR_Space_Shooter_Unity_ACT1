@@ -15,7 +15,7 @@ public class LevelLoader : MonoBehaviour
     private static void SetInstance(LevelLoader level){
         LevelLoader.Instance=level;
     }
-    [SerializeField] private BackgroundVolume background;
+    [SerializeField] public BackgroundVolume background;
     
 //SINGLETON:
 //Al pasarlo a una instancia, podemos utilizar esto para aplicar todas las transiciones
@@ -51,5 +51,9 @@ public class LevelLoader : MonoBehaviour
             background.UpdateAudioClip(audioGameOver);
             background.AudioSource.loop=true;
         }
+    }
+
+    public void UpdateVolume(float newVolume){
+        background.SetNewVolume(newVolume);
     }
 }
