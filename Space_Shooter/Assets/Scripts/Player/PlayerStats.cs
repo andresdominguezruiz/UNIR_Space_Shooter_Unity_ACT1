@@ -9,7 +9,7 @@ public class PlayerStats : MonoBehaviour
     // HPs and lifes
     [SerializeField] int maxHP = 3;
     [SerializeField] int currentHP = 3;
-    [SerializeField] int currentLifes = 3;
+    [SerializeField] int currentLifes = 0;
 
     // Bombs
     [SerializeField] int maxBombs = 3;
@@ -27,6 +27,8 @@ public class PlayerStats : MonoBehaviour
         get { return shotRate; }
         set { shotRate = value; }
     }
+
+    [SerializeField] private GameOverMenu gameOverMenu;
 
     // Bomb rate
     [SerializeField] float bombRate = 5f;
@@ -130,15 +132,15 @@ public class PlayerStats : MonoBehaviour
 
         if (currentLifes <= 0)
         {
-            Debug.Log("¡El jugador se ha quedado sin vidas!");
 
             // Game Over
+            gameOverMenu.gameObject.SetActive(true);
+            LevelLoader.Instance.TriggerGameOver();
             gameObject.SetActive(false);
             OnStatsChanged?.Invoke();
         }
         else
         {
-            Debug.Log("¡El jugador ha perdido una vida! Vidas restantes: " + currentLifes);
 
             // Reset HP
             currentHP = maxHP;

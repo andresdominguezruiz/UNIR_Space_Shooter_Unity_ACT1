@@ -53,6 +53,10 @@ public class LevelLoader : MonoBehaviour
         }
     }
 
+    public void TriggerGameOver(){
+        UpdateBackgroundMusic(0,true);
+    }
+
     public void UpdateVolume(float newVolume){
         background.SetNewVolume(newVolume);
     }
