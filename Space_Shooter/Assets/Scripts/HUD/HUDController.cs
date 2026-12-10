@@ -16,6 +16,9 @@ public class HUDController : MonoBehaviour
     [Header("Lives")]
     [SerializeField] private TMP_Text livesText;
 
+    [Header("Scores")]
+    [SerializeField] private TMP_Text scoresText;
+
     private List<Image> hearts = new List<Image>();
 
     private void Start()
@@ -78,5 +81,10 @@ public class HUDController : MonoBehaviour
     private void UpdateLives()
     {
         livesText.text = "x " + (playerStats.CurrentLifes-1);
+    }
+
+    public void UpdateScores(int score)
+    {
+        scoresText.text = "" + score;
     }
 }

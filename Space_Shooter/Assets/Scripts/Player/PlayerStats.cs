@@ -22,7 +22,7 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] float speed = 2f;
 
     // Shooting
-    [SerializeField] float shotRate = 0.5f;
+    [SerializeField] float shotRate = 0.75f;
     public float ShotRate{
         get { return shotRate; }
         set { shotRate = value; }
@@ -39,6 +39,8 @@ public class PlayerStats : MonoBehaviour
 
     // Respawn
     [SerializeField] float respawnTime = 2f;
+
+    private HUDController hudController;
 
     private PlayerMovement playerMovement;
     private SpriteRenderer spriteRenderer;
@@ -65,6 +67,8 @@ public class PlayerStats : MonoBehaviour
         currentHP = maxHP;
         currentLifes = 3;
         currentBombs = maxBombs;
+
+        hudController = FindAnyObjectByType<HUDController>();
 
         // Get PlayerMovement component
         playerMovement = GetComponent<PlayerMovement>();
@@ -152,6 +156,13 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
+    public void IncreaseScore(int amount)
+    {
+        score += amount;
+        OnStatsChanged?.Invoke();
+        hudController.UpdateScores(score);
+    }
+
     //----------------------------------------------------------
 
     private IEnumerator RespawnCoroutine()
@@ -213,7 +224,50 @@ public class PlayerStats : MonoBehaviour
             spriteRenderer.enabled = true;
 
         isInvulnerable = false;
-
-        Debug.Log("Invulnerabilidad desactivada. El jugador puede recibir daño.");
     }
+
+
+    public void ApplyPowerUp(PowerUpStats.PowerUpEffect effect, float value)
+    {
+        switch (effect){
+            case PowerUpStats.PowerUpEffect.IncreaseHP:
+
+            // Recover HP without exceeding maxHP
+                currentHP = Mathf.Min(
+                currentHP + Mathf.RoundToInt(value),
+                maxHP
+                );
+
+
+                 break;
+
+
+            case PowerUpStats.PowerUpEffect.IncreaseLives:
+
+            // Increase lives
+                currentLifes += Mathf.RoundToInt(value);
+                break;
+
+
+            case PowerUpStats.PowerUpEffect.IncreaseSpeed:
+
+            // Increase player movement speed
+                speed += value;
+
+                if (playerMovement != null)
+                    playerMovement.MoveSpeed = speed;
+
+                break;
+
+
+            case PowerUpStats.PowerUpEffect.IncreaseShotRate:
+
+            // Decrease shooting cooldown to increase fire rate
+                shotRate = Mathf.Max(0.05f, shotRate - value);
+                break;
+        }
+
+        OnStatsChanged?.Invoke();
+    }
+
 }

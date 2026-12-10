@@ -9,10 +9,24 @@ public class EnemyManager : MonoBehaviour
 
     [SerializeField] private float spawnInterval = 2f;
 
+    public void Configure(
+        GameObject prefab,
+        Transform topPoint,
+        Transform bottomPoint,
+        float interval)
+    {
+        enemyPrefab = prefab;
+        topSpawnPoint = topPoint;
+        bottomSpawnPoint = bottomPoint;
+        spawnInterval = interval;
+
+        StartCoroutine(SpawnEnemies());
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartCoroutine(SpawnEnemies());
+        //StartCoroutine(SpawnEnemies());
     }
 
     IEnumerator SpawnEnemies()
@@ -26,4 +40,6 @@ public class EnemyManager : MonoBehaviour
             yield return new WaitForSeconds(spawnInterval);
         }
     }
+
+    
 }

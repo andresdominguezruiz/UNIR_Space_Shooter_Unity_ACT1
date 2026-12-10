@@ -20,6 +20,8 @@ public class EnemyStats : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private bool isInvulnerable = false;
 
+    public int Complexity { get => complexity; set => complexity = value; }
+
     void Awake()
     {
         currentHP = maxHP;
@@ -40,10 +42,19 @@ public class EnemyStats : MonoBehaviour
 
         Debug.Log("Enemy HP: " + currentHP);
 
-        if (currentHP <= 0)
-        {
+        if (currentHP <= 0){
+            PowerUpManager manager =
+            FindAnyObjectByType<PowerUpManager>();
+
+            if (manager != null) manager.CalculatePowerUp(transform);
+
+            PlayerStats playerStats = FindAnyObjectByType<PlayerStats>();
+            playerStats?.IncreaseScore(scoreValue);
+            
+            
             Destroy(gameObject);
             return;
+
         }
 
         // Activate invulnerability after receiving damage

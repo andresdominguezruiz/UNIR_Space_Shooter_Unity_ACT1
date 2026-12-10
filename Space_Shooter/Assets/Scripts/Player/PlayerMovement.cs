@@ -12,6 +12,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPoint;
 
+    [SerializeField] private float minX = -8f;
+    [SerializeField] private float maxX = 8f;
+    [SerializeField] private float minY = -3.5f;
+    [SerializeField] private float maxY = 3.5f;
+
     private bool shotRequested = false;
     private float nextShotTime = 0f;
 
@@ -45,6 +50,11 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         transform.position += new Vector3(moveInput.x, moveInput.y, 0) * moveSpeed * Time.fixedDeltaTime;
+        transform.position = new Vector3(
+            Mathf.Clamp(transform.position.x, minX, maxX),
+            Mathf.Clamp(transform.position.y, minY, maxY),
+            transform.position.z
+        );
     }
 
     void Update(){

@@ -141,10 +141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30384e00630e8f84fb40ca539a1b5c72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  speed: 0.5
-  lifetime: 30
-  wobbleAmplitude: 0
-  wobbleFrequency: 0
+  speed: 1
+  lifetime: 35
+  wobbleAmplitude: 7
+  wobbleFrequency: 0.5
 --- !u!50 &3361957960700096495
 Rigidbody2D:
   serializedVersion: 5
@@ -184,11 +184,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dfb717a469684d4a8781d8c9a14a7a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  maxHP: 10
+  maxHP: 7
   scoreValue: 400
   invulnerabilityTime: 0.3
   blinkInterval: 0.1
-  complexity: 3
+  complexity: 4
 --- !u!61 &3724301788530722832
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -291,6 +291,10 @@ PrefabInstance:
       propertyPath: bottomSpawnPoint
       value: 
       objectReference: {fileID: 4331905325211191721}
+    - target: {fileID: 2247113506088227040, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.38
+      objectReference: {fileID: 0}
     - target: {fileID: 4099870223165838921, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.07058507
@@ -335,13 +339,54 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyInstantiator
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 9043459869375176975, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.54
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 2212983029666569437, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8066111529719824572, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8955780268654791819}
   m_SourcePrefab: {fileID: 100100000, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+--- !u!4 &2170471886956938148 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2247113506088227040, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+  m_PrefabInstance: {fileID: 85649196376740676}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4167486908988196109 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4099870223165838921, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+  m_PrefabInstance: {fileID: 85649196376740676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7980621320158663672 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8066111529719824572, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
+  m_PrefabInstance: {fileID: 85649196376740676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8955780268654791819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7980621320158663672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3326e67b6300b1a4eafff82e7ab5b102, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyWaves
+  enemyPrefab: {fileID: 4625409945243984631, guid: 40608818d057f624ebd8ae3dbc550de0, type: 3}
+  topSpawnPoint: {fileID: 8984852418496754251}
+  bottomSpawnPoint: {fileID: 2170471886956938148}
+  timeBetweenWaves: 5
+  spawnInterval: 0.5
+  enemiesPerWave: 6
+--- !u!4 &8984852418496754251 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9043459869375176975, guid: c3f603359aaf41c49b232724fce78c01, type: 3}
   m_PrefabInstance: {fileID: 85649196376740676}
   m_PrefabAsset: {fileID: 0}

@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d6a46200c9344a419ab78fd3f221574, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShotMovement
-  speed: 5
+  speed: 10
   lifetime: 5
 --- !u!50 &7257915258471267660
 Rigidbody2D:
