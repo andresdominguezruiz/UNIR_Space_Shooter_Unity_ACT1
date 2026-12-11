@@ -113,7 +113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpStats
   effect: 1
   value: 1
-  rarity: 80
+  rarity: 10
 --- !u!114 &7814140570757462122
 MonoBehaviour:
   m_ObjectHideFlags: 0
